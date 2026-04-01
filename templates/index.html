@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vasavi Kirana Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"><i class="fas fa-store"></i></div>
+        <div class="sidebar-logo-text">
+          <span class="sidebar-brand">Vasavi Kirana Store</span>
+          <span class="sidebar-brand-sub"></span>
+        </div>
+        <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">MAIN</div>
+        <button class="nav-item active" data-page="dashboard"><i class="fas fa-chart-line"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-page="stock"><i class="fas fa-boxes"></i><span>Log Stock</span></button>
+        <button class="nav-item" data-page="sales"><i class="fas fa-cash-register"></i><span>Record Sale</span></button>
+        <button class="nav-item" data-page="buy"><i class="fas fa-store"></i><span>Buy for Store</span></button>
+        <div class="nav-section-label">REPORTS</div>
+        <button class="nav-item" data-page="history"><i class="fas fa-history"></i><span>Activity Log</span></button>
+        <button class="nav-item" data-page="bill"><i class="fas fa-receipt"></i><span>Day Bill</span></button>
+        <div class="nav-section-label">TOOLS</div>
+        <button class="nav-item" data-page="prices"><i class="fas fa-tags"></i><span>Price Manager</span></button>
+        <button class="nav-item ai-nav" data-page="ai"><i class="fas fa-robot"></i><span>AI Agent</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-stats">
+          <div class="sb-stat" id="sb-total"><i class="fas fa-boxes"></i><span>0</span></div>
+          <div class="sb-stat danger" id="sb-critical"><i class="fas fa-exclamation-triangle"></i><span>0</span></div>
+          <div class="sb-stat warning" id="sb-low"><i class="fas fa-clock"></i><span>0</span></div>
+        </div>
+      </div>
+    </aside>
+    <div class="main-content" id="mainContent">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-menu" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+          <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="stat-pill success" id="todaySales"><i class="fas fa-coins"></i> &#8377;<span>0.00</span></div>
+          <div class="stat-pill danger" id="criticalCount" title=""><i class="fas fa-exclamation-triangle"></i> <span>0</span></div>
+          <div class="stat-pill warning" id="lowCount" title=""><i class="fas fa-clock"></i> <span>0</span></div>
+          <div class="notif-bell" id="notifBell" onclick="toggleNotifPanel()">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+          </div>
+        </div>
+      </header>
+      <div class="notif-panel" id="notifPanel" style="display:none">
+        <div class="notif-panel-header">
+          <span><i class="fas fa-bell"></i> Stock Alerts</span>
+          <button onclick="toggleNotifPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="notifList" class="notif-list"></div>
+      </div>
+      <div class="pages-container">
+        <div class="page active" id="page-dashboard">
+          <div class="section-title"><h2><i class="fas fa-brain"></i> AI Stock Predictions</h2><p>Sorted by urgency</p></div>
+          <div class="alert-banner" id="alertBanner" style="display:none"></div>
+          <div class="cards-grid" id="stockCards"></div>
+        </div>
+        <div class="page" id="page-stock">
+          <div class="section-title"><h2><i class="fas fa-clipboard-list"></i> Log Stock Level</h2></div>
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group"><label><i class="fas fa-tag"></i> Item Name</label><input type="text" id="itemName" placeholder="e.g. Milk, Bread..." autocomplete="off"/></div>
+              <div class="form-group"><label><i class="fas fa-layer-group"></i> Current Stock</label><input type="number" id="currentStock" placeholder="e.g. 50" min="0"/></div>
+              <div class="form-group"><label><i class="fas fa-chart-bar"></i> Avg Daily Sales</label><input type="number" id="dailySales" placeholder="e.g. 8" min="0.1" step="0.1"/></div>
+              <div class="form-group"><label><i class="fas fa-rupee-sign"></i> Unit Price</label><input type="number" id="unitPrice" placeholder="e.g. 50" min="0" step="0.01"/></div>
+              <div class="form-group">
+                <label><i class="fas fa-th-large"></i> Category</label>
+                <div class="custom-select" id="categorySelect">
+                  <div class="cs-selected"><span class="cs-text">🥛 Dairy</span><i class="fas fa-chevron-down cs-arrow"></i></div>
+                  <div class="cs-dropdown">
+                    <div class="cs-option" data-value="Dairy">🥛 Dairy</div>
+                    <div class="cs-option" data-value="Bakery">🍞 Bakery</div>
+                    <div class="cs-option" data-value="Produce">🥦 Produce</div>
+                    <div class="cs-option" data-value="Meat">🥩 Meat</div>
+                    <div class="cs-option" data-value="Beverages">🧃 Beverages</div>
+                    <div class="cs-option" data-value="Snacks">🍿 Snacks</div>
+                    <div class="cs-option" data-value="Frozen">🧊 Frozen</div>
+                    <div class="cs-option" data-value="Household">🧹 Household</div>
+                    <div class="cs-option" data-value="Stationary">&#x1F4DD; Stationary</div>
+                    <div class="cs-option" data-value="Stationary">📝 Stationary</div>
+                    <div class="cs-option" data-value="Other">📦 Other</div>
+                  </div>
+                </div>
+                <input type="hidden" id="category" value="Dairy"/>
+              </div>
+              <div class="form-group"><label><i class="fas fa-truck"></i> Lead Time (days)</label><input type="number" id="leadTime" placeholder="e.g. 2" min="1" value="2"/></div>
+            </div>
+            <button class="btn-primary btn-full" id="addBtn" onclick="addOrUpdateItem()"><i class="fas fa-magic"></i> Analyze &amp; Save</button>
+          </div>
+          <div class="section-title" style="margin-top:2rem"><h2><i class="fas fa-list"></i> All Items</h2></div>
+          <div id="itemsList" class="items-list"></div>
+        </div>
+        <div class="page" id="page-sales">
+          <div class="section-title"><h2><i class="fas fa-cash-register"></i> Record a Sale</h2></div>
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label><i class="fas fa-box"></i> Select Item</label>
+                <div class="custom-select" id="saleItemSelect"><div class="cs-selected"><span class="cs-text">-- choose item --</span><i class="fas fa-chevron-down cs-arrow"></i></div><div class="cs-dropdown" id="saleItemDropdown"></div></div>
+                <input type="hidden" id="saleItem"/>
+              </div>
+              <div class="form-group"><label><i class="fas fa-sort-numeric-up"></i> Quantity Sold</label><input type="number" id="saleQty" min="1" step="1" value="1" oninput="updateSalePreview()"/></div>
+              <div class="form-group"><label><i class="fas fa-rupee-sign"></i> Unit Price</label><input type="number" id="salePrice" min="0" step="0.01" oninput="updateSalePreview()"/></div>
+            </div>
+            <div class="sale-preview" id="salePreview"></div>
+            <button class="btn-primary btn-full" onclick="recordSale()"><i class="fas fa-check-circle"></i> Record Sale</button>
+          </div>
+        </div>
+        <div class="page" id="page-buy">
+          <div class="section-title"><h2><i class="fas fa-shopping-cart"></i> Buy for Store</h2></div>
+          <div class="buy-toolbar">
+            <button class="btn-primary" onclick="selectAllBuy()"><i class="fas fa-check-double"></i> Select All</button>
+            <button class="btn-outline" onclick="clearAllBuy()"><i class="fas fa-times"></i> Clear</button>
+            <button class="btn-success" onclick="confirmPurchase()"><i class="fas fa-truck"></i> Confirm Purchase</button>
+          </div>
+          <div id="reorderList" class="reorder-list"></div>
+          <div class="section-title" style="margin-top:2rem"><h2><i class="fas fa-plus-circle"></i> Add Custom Item</h2></div>
+          <div class="form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label><i class="fas fa-box"></i> Select Item</label>
+                <div class="custom-select" id="customBuyItemSelect"><div class="cs-selected"><span class="cs-text">-- choose item --</span><i class="fas fa-chevron-down cs-arrow"></i></div><div class="cs-dropdown" id="customBuyItemDropdown"></div></div>
+                <input type="hidden" id="customBuyItem"/>
+              </div>
+              <div class="form-group"><label><i class="fas fa-sort-numeric-up"></i> Quantity</label><input type="number" id="customBuyQty" min="1" value="1"/></div>
+              <div class="form-group"><label><i class="fas fa-rupee-sign"></i> Cost/Unit</label><input type="number" id="customBuyCost" min="0" step="0.01" placeholder="e.g. 45"/></div>
+            </div>
+            <button class="btn-primary" onclick="addCustomBuy()"><i class="fas fa-plus"></i> Add to Cart</button>
+          </div>
+          <div class="section-title" style="margin-top:2rem"><h2><i class="fas fa-shopping-basket"></i> Purchase Cart</h2></div>
+          <div id="purchaseCart" class="purchase-cart"></div>
+        </div>
+        <div class="page" id="page-history">
+          <div class="section-title"><h2><i class="fas fa-history"></i> Activity Log</h2></div>
+          <div class="toolbar">
+            <input type="date" id="historyDate"/>
+            <button class="btn-primary" onclick="loadHistory()"><i class="fas fa-filter"></i> Filter</button>
+            <button class="btn-outline" onclick="clearHistoryFilter()"><i class="fas fa-list"></i> All</button>
+          </div>
+          <div id="logStack" class="log-stack"></div>
+        </div>
+        <div class="page" id="page-bill">
+          <div class="section-title"><h2><i class="fas fa-receipt"></i> End-of-Day Bill</h2></div>
+          <div class="toolbar">
+            <input type="date" id="billDate"/>
+            <button class="btn-bill-type" id="btnSalesBill" onclick="loadBill('sales')"><i class="fas fa-cash-register"></i> Sales Bill</button>
+            <button class="btn-bill-type" id="btnPurchaseBill" onclick="loadBill('purchases')"><i class="fas fa-truck"></i> Purchase Bill</button>
+            <button class="btn-outline" onclick="printBill()"><i class="fas fa-print"></i> Print</button>
+          </div>
+          <div id="billTypeLabel" style="margin-bottom:1rem;font-size:0.85rem;color:var(--text-muted)"></div>
+          <div id="billContent"></div>
+        </div>
+        <div class="page" id="page-prices">
+          <div class="section-title"><h2><i class="fas fa-tags"></i> Price Manager</h2></div>
+          <div class="form-card">
+            <div class="price-manager-toolbar">
+              <div class="form-group" style="flex:1;min-width:160px">
+                <label><i class="fas fa-sliders-h"></i> Type</label>
+                <div class="custom-select" id="priceTypeSelect">
+                  <div class="cs-selected"><span class="cs-text">% Percentage</span><i class="fas fa-chevron-down cs-arrow"></i></div>
+                  <div class="cs-dropdown">
+                    <div class="cs-option active" data-value="percent">% Percentage</div>
+                    <div class="cs-option" data-value="flat">₹ Flat Amount</div>
+                  </div>
+                </div>
+                <input type="hidden" id="priceIncreaseType" value="percent"/>
+              </div>
+              <div class="form-group" style="flex:1;min-width:140px">
+                <label><i class="fas fa-arrow-up"></i> Value</label>
+                <input type="number" id="priceIncreaseValue" placeholder="e.g. 10" min="0" step="0.01"/>
+              </div>
+              <div class="form-group" style="flex:1;min-width:160px">
+                <label><i class="fas fa-filter"></i> Apply To</label>
+                <div class="custom-select" id="priceApplySelect">
+                  <div class="cs-selected"><span class="cs-text">📦 All Products</span><i class="fas fa-chevron-down cs-arrow"></i></div>
+                  <div class="cs-dropdown">
+                    <div class="cs-option active" data-value="all">📦 All Products</div>
+                    <div class="cs-option" data-value="Dairy">🥛 Dairy</div>
+                    <div class="cs-option" data-value="Bakery">🍞 Bakery</div>
+                    <div class="cs-option" data-value="Produce">🥦 Produce</div>
+                    <div class="cs-option" data-value="Meat">🥩 Meat</div>
+                    <div class="cs-option" data-value="Beverages">🧃 Beverages</div>
+                    <div class="cs-option" data-value="Snacks">🍿 Snacks</div>
+                    <div class="cs-option" data-value="Frozen">🧊 Frozen</div>
+                    <div class="cs-option" data-value="Household">🧹 Household</div>
+                    <div class="cs-option" data-value="Stationary">&#x1F4DD; Stationary</div>
+                    <div class="cs-option" data-value="Stationary">📝 Stationary</div>
+                    <div class="cs-option" data-value="Other">📦 Other</div>
+                  </div>
+                </div>
+                <input type="hidden" id="priceApplyTo" value="all"/>
+              </div>
+            </div>
+            <div id="pricePreview" class="price-preview"></div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">
+              <button class="btn-outline" onclick="previewPriceIncrease()"><i class="fas fa-eye"></i> Preview</button>
+              <button class="btn-success" onclick="applyPriceIncrease()"><i class="fas fa-check-circle"></i> Apply</button>
+            </div>
+          </div>
+        </div>
+        <div class="page" id="page-ai">
+          <div class="section-title"><h2><i class="fas fa-robot"></i> AI Stock Agent</h2><p>Ask about sales, stock, trends by date</p></div>
+          <div class="ai-chat-box">
+            <div id="aiMessages" class="ai-messages">
+              <div class="ai-msg bot">
+                <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-bubble">Hi! Ask me things like "yesterday sales", "last 7 days revenue", "what to buy today", or any item name!</div>
+              </div>
+            </div>
+            <div class="ai-quick-btns">
+              <button onclick="askLocalAI('Give me a full inventory health report')">Health Report</button>
+              <button onclick="askLocalAI('Show yesterday sales')">Yesterday Sales</button>
+              <button onclick="askLocalAI('What should I buy today')">Buy Today</button>
+              <button onclick="askLocalAI('Which items are most at risk')">At Risk</button>
+              <button onclick="askLocalAI('Show last 7 days revenue')">Weekly Revenue</button>
+            </div>
+            <div class="ai-input-row">
+              <input type="text" id="aiInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') askLocalAI()"/>
+              <button class="btn-primary" onclick="askLocalAI()"><i class="fas fa-paper-plane"></i> Ask</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="printArea" class="print-only"></div>
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
