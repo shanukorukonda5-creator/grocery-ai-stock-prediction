@@ -1,53 +1,69 @@
-# GroceryAI — Smart Stock Manager (Gemini Powered)
+🛒 AI-Powered Grocery Inventory Management System
+📌 Overview
 
-AI-powered inventory management for small grocery stores. Log stock, record sales, get Gemini AI advice, view full activity logs, and print end-of-day bills.
+Small grocery store owners often rely on manual methods to track inventory, leading to stockouts, overstocking, and lost sales. This project introduces an AI-powered system that helps store owners manage inventory efficiently by predicting demand and suggesting smart reorder quantities.
 
-## Setup
+🚨 Problem Statement
 
-**1. Install dependencies**
-```bash
+A small grocery store owner tracks stock in a notebook. Items are only restocked after they run out, causing delays of up to 2 days. Some products remain overstocked while others frequently go out of stock, resulting in poor inventory balance and reduced customer satisfaction.
+
+💡 Solution
+
+This system allows store owners to log stock digitally and uses AI to:
+
+Predict which items will run out soon
+Analyze sales patterns
+Suggest optimal reorder quantities
+Prevent both overstocking and stock shortages
+⚙️ Features
+📊 Easy stock entry dashboard
+🤖 AI-based demand prediction
+🔔 Low-stock alerts
+📦 Smart reorder recommendations
+📈 Sales trend analysis
+🛠️ Tech Stack
+Frontend: HTML, CSS, JavaScript (or React)
+Backend: Python (Flask / FastAPI)
+Database: SQLite / MongoDB
+AI/ML: Pandas, NumPy, Scikit-learn
+📂 Project Structure
+├── frontend/        # UI components
+├── backend/        # API and logic
+├── models/         # ML models
+├── data/           # Sample datasets
+├── README.md
+🚀 How It Works
+Owner logs current stock levels
+System tracks sales over time
+AI analyzes demand trends
+Alerts are generated for low stock
+System suggests reorder quantities
+📦 Installation
+# Clone the repository
+git clone https://github.com/your-username/your-repo-name.git
+
+# Navigate to project folder
+cd your-repo-name
+
+# Install dependencies
 pip install -r requirements.txt
-```
 
-**2. Get a Gemini API key**
-- Go to https://aistudio.google.com/app/apikey
-- Create a free API key
-
-**3. Add your key to `.env`**
-```
-GEMINI_API_KEY=your_key_here
-```
-
-**4. Run**
-```bash
+# Run the backend
 python app.py
-```
+▶️ Usage
+Open the dashboard
+Add/update product stock
+View predictions and alerts
+Follow reorder suggestions
+🎯 Future Enhancements
+Mobile app integration
+Barcode scanning
+Real-time sales tracking
+Cloud-based analytics
+🤝 Contributing
 
-**5. Open browser**
-```
-http://localhost:5000
-```
+Contributions are welcome! Feel free to fork the repo and submit a pull request.
 
-## Features
+📜 License
 
-- Dashboard — AI stock predictions with color-coded urgency cards
-- Log Stock — add/edit items with daily sales rate and lead time
-- Record Sale — log sales, auto-deducts from stock
-- Reorder — AI-calculated reorder quantities and costs
-- History — full activity log stack (add/edit/delete/sale) with date filter
-- Day Bill — printable end-of-day sales summary
-- Ask AI — chat with Gemini about your inventory in real time
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/items` | All stock items |
-| POST | `/api/items` | Add item |
-| PUT | `/api/items/<id>` | Update item |
-| DELETE | `/api/items/<id>` | Delete item |
-| GET | `/api/sales?date=` | Sales (optional date filter) |
-| POST | `/api/sales` | Record a sale |
-| GET | `/api/logs?date=` | Activity log stack |
-| GET | `/api/bill?date=` | Day bill summary |
-| POST | `/api/ai/advice` | Ask Gemini AI |
+This project is open-source and available under the MIT License.
